@@ -1,0 +1,288 @@
+.poster-page {
+  padding: 2.5rem 0 5rem;
+}
+
+.poster-page [hidden] {
+  display: none !important;
+}
+
+.desktop-nav a[aria-current="page"],
+.mobile-nav a[aria-current="page"] {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.poster-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--teal);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.poster-back-link img,
+.poster-search-field img {
+  flex: none;
+}
+
+.poster-header {
+  margin-top: 2rem;
+}
+
+.poster-header h1 {
+  margin-top: 0.65rem;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.poster-header p:not(.eyebrow) {
+  margin-top: 1rem;
+  max-width: 52rem;
+  color: var(--slate);
+}
+
+.poster-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+  gap: 2rem;
+  align-items: end;
+  margin-top: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.poster-tabs {
+  display: flex;
+  min-width: 0;
+}
+
+.poster-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.8rem 1.25rem;
+}
+
+.poster-tab[aria-selected="true"] {
+  border-bottom-color: var(--teal);
+  background: var(--mist);
+  color: var(--ink);
+}
+
+.poster-tab:hover {
+  color: var(--teal);
+}
+
+.poster-tab-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.poster-tab-count {
+  min-width: 2.5rem;
+  color: var(--teal);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-tab-time {
+  color: var(--slate);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-search {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding-bottom: 0.8rem;
+}
+
+.poster-search label {
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.poster-search-field {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 2.75rem;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 1px solid #9cb5bc;
+  border-radius: 8px;
+  padding-left: 0.75rem;
+  background: var(--paper);
+}
+
+.poster-search-field:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.poster-search-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 0.6rem 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.poster-search-field input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.poster-search-field button {
+  display: grid;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.poster-search-field button:hover {
+  background: var(--mist);
+}
+
+.poster-page a:focus-visible,
+.poster-page button:focus-visible,
+.poster-session:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.poster-results {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  color: #536c7b;
+  font-size: 0.88rem;
+}
+
+.poster-session {
+  margin-top: 2rem;
+}
+
+.poster-session + .poster-session {
+  margin-top: 3rem;
+}
+
+.poster-session-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.poster-session-heading h2 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.poster-session-heading p {
+  color: #536c7b;
+  font-size: 0.9rem;
+}
+
+.poster-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: rgba(255, 255, 255, 0.8);
+  text-align: left;
+}
+
+.poster-id-column {
+  width: 5rem;
+}
+
+.poster-table th,
+.poster-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0.9rem;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.poster-table thead th {
+  padding-block: 0.65rem;
+  background: var(--mist);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.poster-table tbody th {
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.poster-table td {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.poster-table tbody tr:hover {
+  background: rgba(239, 246, 246, 0.65);
+}
+
+.poster-empty {
+  border-block: 1px solid var(--line);
+  padding: 2rem 0;
+  color: var(--slate);
+}
+
+@media (max-width: 760px) {
+  .poster-toolbar {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .poster-tab {
+    flex: 1;
+  }
+
+  .poster-search {
+    padding-bottom: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .poster-page {
+    padding-top: 1.75rem;
+  }
+
+  .poster-header h1 {
+    font-size: 2rem;
+  }
+
+  .poster-tab {
+    padding-inline: 0.75rem;
+  }
+
+  .poster-id-column {
+    width: 3.5rem;
+  }
+
+  .poster-table th,
+  .poster-table td {
+    padding-inline: 0.65rem;
+  }
+}

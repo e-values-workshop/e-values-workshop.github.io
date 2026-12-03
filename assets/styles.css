@@ -498,6 +498,139 @@ h1 {
   line-height: 1.35;
 }
 
+.speaker-card {
+  min-width: 0;
+  height: 22rem;
+  perspective: 1200px;
+}
+
+.speaker-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 400ms ease;
+}
+
+.speaker-card.is-flipped .speaker-card-inner {
+  transform: rotateY(180deg);
+}
+
+.speaker-card-front,
+.speaker-card-back {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--paper);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.speaker-card-front h3 a {
+  position: relative;
+  z-index: 1;
+}
+
+.speaker-card-back {
+  transform: rotateY(180deg);
+  pointer-events: none;
+  cursor: pointer;
+  background: var(--mist);
+}
+
+.speaker-card.is-flipped .speaker-card-front {
+  pointer-events: none;
+}
+
+.speaker-card.is-flipped .speaker-card-back {
+  pointer-events: auto;
+}
+
+.speaker-card-back h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.speaker-card-back p.speaker-talk-time {
+  flex: none;
+  margin-top: 0.4rem;
+  color: var(--teal);
+  font-size: 0.8rem;
+}
+
+.speaker-talk-content {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.8rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+  scrollbar-gutter: stable;
+  overflow-wrap: anywhere;
+}
+
+.speaker-talk-content p:not(.eyebrow) {
+  font-size: 0.88rem;
+}
+
+.speaker-talk-content p.schedule-talk-title {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.speaker-card-action {
+  flex: none;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: auto;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 0.65rem 0 0;
+  background: transparent;
+  color: var(--teal);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.speaker-card-back .speaker-card-action {
+  margin-top: 0.75rem;
+}
+
+/* Expand the front button's hit area while keeping the name link clickable. */
+.speaker-card-front .speaker-card-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+}
+
+.speaker-card-action:hover {
+  color: var(--ink);
+}
+
+.speaker-card-action:focus-visible,
+.speaker-talk-content:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.speaker-card-front .speaker-card-action:focus-visible::after {
+  outline: 2px solid var(--teal);
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speaker-card-inner {
+    transition: none;
+  }
+}
+
 .person-card.compact {
   padding: 1.05rem;
   background: linear-gradient(180deg, rgba(239, 246, 246, 0.34), rgba(255, 255, 255, 0.96));
@@ -553,6 +686,7 @@ h1 {
 .schedule-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 1.5rem;
   margin-top: 3.5rem;
 }
@@ -569,7 +703,8 @@ h1 {
   padding: 1rem 0;
 }
 
-.schedule-item:first-of-type {
+.schedule-card > h3 + .schedule-item,
+.schedule-card > h3 + .schedule-talk {
   margin-top: 1.4rem;
 }
 
@@ -580,7 +715,8 @@ h1 {
   letter-spacing: 0.06em;
 }
 
-.schedule-item p {
+.schedule-item p,
+.schedule-talk-label {
   color: var(--ink);
   font-weight: 700;
   line-height: 1.45;
@@ -592,6 +728,113 @@ h1 {
   color: rgba(48, 78, 99, 0.68);
   font-size: 0.86rem;
   font-weight: 600;
+}
+
+.schedule-item .panelist-heading {
+  margin-top: 0.65rem;
+  color: var(--slate);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.schedule-item .panelist-list {
+  margin-top: 0.35rem;
+  color: var(--slate);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.panelist-list a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.18em;
+}
+
+.panelist-list a:hover {
+  color: var(--teal);
+}
+
+.schedule-talk-label .schedule-talk-title {
+  margin-block-end: 0;
+  color: #536c7b;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.schedule-poster-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 118, 110, 0.4);
+  text-underline-offset: 0.2em;
+}
+
+.schedule-poster-link:hover {
+  color: var(--teal);
+}
+
+.schedule-poster-link:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.oral-paper-list {
+  display: grid;
+  gap: 0.85rem;
+  padding-inline-start: 1.3rem;
+  line-height: 1.5;
+}
+
+.oral-paper-list li::marker {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.schedule-talk > summary {
+  position: relative;
+  padding-inline-end: 1.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.schedule-talk > summary::-webkit-details-marker {
+  display: none;
+}
+
+.schedule-talk > summary::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.3rem;
+  inset-inline-end: 0.15rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--teal);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.schedule-talk[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.schedule-talk > summary:hover .schedule-talk-label {
+  color: var(--teal);
+}
+
+.schedule-talk > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 0.2rem;
+}
+
+.schedule-talk-details {
+  margin-inline-start: 9.5rem;
+  padding-block-end: 1.1rem;
+}
+
+.schedule-talk-title {
+  margin-block-end: 0.35rem;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .callout {
@@ -794,6 +1037,10 @@ h1 {
   .schedule-item {
     grid-template-columns: 1fr;
     gap: 0.45rem;
+  }
+
+  .schedule-talk-details {
+    margin-inline-start: 0;
   }
 
   .callout {

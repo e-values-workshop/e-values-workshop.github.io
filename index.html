@@ -21,7 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="assets/styles.css?v=20261016-acceptance-3">
+    <link rel="stylesheet" href="assets/styles.css?v=20261203-posters">
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -37,6 +37,7 @@
           <a href="#topics">Topics</a>
           <a href="#speakers">Speakers</a>
           <a href="#schedule">Schedule</a>
+          <a href="posters.html">Posters</a>
           <a href="#cfp">Call for Papers</a>
           <a href="#dates">Dates</a>
           <a href="#organizers">Organizers</a>
@@ -49,6 +50,7 @@
         <a href="#topics">Topics</a>
         <a href="#speakers">Speakers</a>
         <a href="#schedule">Schedule</a>
+        <a href="posters.html">Posters</a>
         <a href="#cfp">CFP</a>
         <a href="#dates">Dates</a>
         <a href="#organizers">Organizers</a>
@@ -164,7 +166,7 @@
         <div class="section-heading">
           <p class="eyebrow">Invited Speakers</p>
           <div class="rule"></div>
-          <h2>Confirmed invited speakers</h2>
+          <h2>Invited speakers</h2>
           <p>
             The invited program brings together experts spanning e-values, sequential analysis,
             multiple testing, bandits, economics, conformal prediction, and reliable machine learning.
@@ -172,7 +174,7 @@
         </div>
 
         <div class="speaker-grid">
-          <article class="person-card">
+          <article class="person-card" data-talk="talk-michael-jordan">
             <img class="speaker-photo" src="assets/speakers/michael-jordan.jpg" alt="Michael I. Jordan">
             <h3>
               <a href="https://people.eecs.berkeley.edu/~jordan/" target="_blank" rel="noreferrer">
@@ -181,7 +183,7 @@
             </h3>
             <p>UC Berkeley and INRIA Paris</p>
           </article>
-          <article class="person-card">
+          <article class="person-card" data-talk="talk-rianne-de-heide">
             <img class="speaker-photo" src="assets/speakers/rianne-de-heide.jpg" alt="Rianne de Heide">
             <h3>
               <a href="https://riannedeheide.github.io/" target="_blank" rel="noreferrer">
@@ -190,7 +192,7 @@
             </h3>
             <p>University of Twente and CWI</p>
           </article>
-          <article class="person-card">
+          <article class="person-card" data-talk="talk-eugenio-clerico">
             <img class="speaker-photo" src="assets/speakers/eugenio-clerico.jpg" alt="Eugenio Clerico">
             <h3>
               <a href="https://eugenioclerico.me/" target="_blank" rel="noreferrer">
@@ -199,7 +201,7 @@
             </h3>
             <p>University of Oxford</p>
           </article>
-          <article class="person-card">
+          <article class="person-card" data-talk="talk-emilie-kaufmann">
             <img class="speaker-photo" src="assets/speakers/emilie-kaufmann.jpg" alt="Emilie Kaufmann">
             <h3>
               <a href="https://emiliekaufmann.github.io/" target="_blank" rel="noreferrer">
@@ -208,7 +210,7 @@
             </h3>
             <p>CNRS, Université de Lille</p>
           </article>
-          <article class="person-card">
+          <article class="person-card" data-talk="talk-nick-koning">
             <img class="speaker-photo" src="assets/speakers/nick-koning.jpg" alt="Nick Koning">
             <h3>
               <a href="https://www.nickkoning.com/home" target="_blank" rel="noreferrer">
@@ -226,10 +228,7 @@
             <p class="eyebrow">Schedule</p>
             <div class="rule"></div>
             <h2>Workshop program (Tentative)</h2>
-            <p>
-              The final date, schedule, and detailed speaker assignments will be updated once NeurIPS
-              scheduling is confirmed.
-            </p>
+            <p>All times are local to Paris.</p>
           </div>
 
           <div class="schedule-list">
@@ -239,29 +238,55 @@
                 <time>08:30 - 08:40</time>
                 <p>Opening Remarks</p>
               </div>
-              <div class="schedule-item">
-                <time>08:40 - 09:20</time>
-                <p>Invited Talk 1</p>
-              </div>
-              <div class="schedule-item">
-                <time>09:20 - 10:00</time>
-                <p>Invited Talk 2</p>
-              </div>
+              <details id="talk-michael-jordan" class="schedule-talk">
+                <summary class="schedule-item">
+                  <time>08:40 - 09:20</time>
+                  <span class="schedule-talk-label">
+                    Invited Talk: Michael I. Jordan
+                    <span class="schedule-note schedule-talk-title">Title: TBD</span>
+                  </span>
+                </summary>
+                <div class="schedule-talk-details">
+                  <p><strong>Abstract:</strong> TBD</p>
+                </div>
+              </details>
+              <details id="talk-rianne-de-heide" class="schedule-talk">
+                <summary class="schedule-item">
+                  <time>09:20 - 10:00</time>
+                  <span class="schedule-talk-label">
+                    Invited Talk: Rianne de Heide
+                    <span class="schedule-note schedule-talk-title">Title: TBD</span>
+                  </span>
+                </summary>
+                <div class="schedule-talk-details">
+                  <p><strong>Abstract:</strong> TBD</p>
+                </div>
+              </details>
               <div class="schedule-item">
                 <time>10:00 - 10:30</time>
-                <p>Poster Session &amp; Coffee Break</p>
+                <p><a class="schedule-poster-link" href="posters.html#morning">Poster Session &amp; Coffee Break</a></p>
               </div>
               <div class="schedule-item">
                 <time>10:30 - 11:30</time>
-                <p>Poster Session</p>
+                <p><a class="schedule-poster-link" href="posters.html#morning">Poster Session</a></p>
               </div>
-              <div class="schedule-item">
-                <time>11:30 - 12:30</time>
-                <p>
-                  Contributed Oral Presentations
-                  <span class="schedule-note">4 talks, 15 minutes each</span>
-                </p>
-              </div>
+              <details class="schedule-talk" id="contributed-orals">
+                <summary class="schedule-item">
+                  <time>11:30 - 12:30</time>
+                  <span class="schedule-talk-label">
+                    Contributed Oral Presentations
+                    <span class="schedule-note">4 talks, 15 minutes each</span>
+                  </span>
+                </summary>
+                <div class="schedule-talk-details">
+                  <ol class="oral-paper-list">
+                    <li>Test supermartingales are complete for locally defined sequential hypotheses</li>
+                    <li>Bayes-assisted anytime-valid <var>t</var>-tests for Gaussian means with unknown variance</li>
+                    <li>Posterior Optimal E-Values for Logistic Regression</li>
+                    <li>Anytime-valid detection of LLM weight exfiltration</li>
+                  </ol>
+                </div>
+              </details>
               <div class="schedule-item">
                 <time>12:30 - 14:00</time>
                 <p>Lunch Break</p>
@@ -270,29 +295,92 @@
 
             <article class="schedule-card">
               <h3>Afternoon</h3>
-              <div class="schedule-item">
-                <time>14:00 - 14:40</time>
-                <p>Invited Talk 3</p>
-              </div>
-              <div class="schedule-item">
-                <time>14:40 - 15:20</time>
-                <p>Invited Talk 4</p>
-              </div>
-              <div class="schedule-item">
-                <time>15:20 - 16:00</time>
-                <p>Invited Talk 5</p>
-              </div>
+              <details id="talk-emilie-kaufmann" class="schedule-talk">
+                <summary class="schedule-item">
+                  <time>14:00 - 14:40</time>
+                  <span class="schedule-talk-label">
+                    Invited Talk: Emilie Kaufmann
+                    <span class="schedule-note schedule-talk-title">Title: TBD</span>
+                  </span>
+                </summary>
+                <div class="schedule-talk-details">
+                  <p><strong>Abstract:</strong> TBD</p>
+                </div>
+              </details>
+              <details id="talk-eugenio-clerico" class="schedule-talk">
+                <summary class="schedule-item">
+                  <time>14:40 - 15:20</time>
+                  <span class="schedule-talk-label">
+                    Invited Talk: Eugenio Clerico
+                    <span class="schedule-note schedule-talk-title">What makes a good e-value?</span>
+                  </span>
+                </summary>
+                <div class="schedule-talk-details">
+                  <p>
+                    <strong>Abstract:</strong> The validity of e-values is characterised by simple
+                    expectation constraints.
+                    These tell us what we can do, but leave two fundamental questions open: what is
+                    worth doing? and what should we do? The first concerns admissibility and complete
+                    classes, the second the choice of optimality criteria. I will review some recent
+                    developments in admissibility and optimality for hypothesis testing with e-values,
+                    focusing on how the structure of the null hypothesis determines admissibility and
+                    how different objectives lead to different notions of optimality.
+                  </p>
+                </div>
+              </details>
+              <details id="talk-nick-koning" class="schedule-talk">
+                <summary class="schedule-item">
+                  <time>15:20 - 16:00</time>
+                  <span class="schedule-talk-label">
+                    Invited Talk: Nick Koning
+                    <span class="schedule-note schedule-talk-title">
+                      Axioms for validity: from e-values and p-values to decisions
+                    </span>
+                  </span>
+                </summary>
+                <div class="schedule-talk-details">
+                  <p>
+                    <strong>Abstract:</strong> We show that three axioms on 'validity' characterize
+                    the e-value as a multi-decision generalization of a test: law invariance, calibration to classical
+                    testing, and the preservation of (in)validity under independent selection of the
+                    level. We also characterize the p-value, reducing the p-vs-e debate to a simple
+                    property: should independent selection among evidence variables that are invalid
+                    under the same null distribution be able to produce a valid evidence variable?
+                    Our main technical contribution is to show how e-values emerge in every decision
+                    problem with a notion of validity, if we replace calibration to classical testing
+                    with an axiom stating that a procedure that selects an invalid procedure with
+                    arbitrarily high probability must itself be invalid. We also extend recent results
+                    using e-values to support decision making to arbitrary evidence variables. In an
+                    application, we justify expectation-based error rates in multiple testing and
+                    recover the 'e-closure principle'.
+                  </p>
+                </div>
+              </details>
               <div class="schedule-item">
                 <time>16:00 - 16:30</time>
-                <p>Poster Session &amp; Coffee Break</p>
+                <p><a class="schedule-poster-link" href="posters.html#afternoon">Poster Session &amp; Coffee Break</a></p>
               </div>
               <div class="schedule-item">
                 <time>16:30 - 17:40</time>
-                <p>Poster Session</p>
+                <p><a class="schedule-poster-link" href="posters.html#afternoon">Poster Session</a></p>
               </div>
               <div class="schedule-item">
                 <time>17:40 - 18:10</time>
-                <p>Panel Discussion</p>
+                <div>
+                  <p>
+                    Panel Discussion
+                    <em class="schedule-note">The Future of E-Values in ML</em>
+                  </p>
+                  <p class="panelist-heading">Panelists</p>
+                  <p class="panelist-list">
+                    <a href="https://safestatistics.com/" target="_blank" rel="noreferrer">Peter Grünwald</a>,
+                    <a href="https://eugenioclerico.me/" target="_blank" rel="noreferrer">Eugenio Clerico</a>,
+                    <a href="https://www.nickkoning.com/home" target="_blank" rel="noreferrer">Nick Koning</a>,
+                    <a href="https://sites.google.com/view/shubhada-agrawal/home" target="_blank" rel="noreferrer">Shubhada Agrawal</a>,
+                    <a href="https://people.eecs.berkeley.edu/~jordan/" target="_blank" rel="noreferrer">Michael I. Jordan</a> (tentative),
+                    <a href="https://riannedeheide.github.io/" target="_blank" rel="noreferrer">Rianne de Heide</a>
+                  </p>
+                </div>
               </div>
               <div class="schedule-item">
                 <time>18:10</time>
@@ -444,6 +532,7 @@
       </div>
     </footer>
 
+    <script src="assets/speaker-cards.js?v=20261203-talk-hierarchy"></script>
     <script>
       window.MathJax = {
         tex: {
